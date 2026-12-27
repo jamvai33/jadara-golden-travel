@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Jadara Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-card">
+      <a class="brand" href="/"><span class="brand-mark">J</span><span><b>JADARA</b><small>GOLDEN TRAVEL & TOURISM</small></span></a>
+      <p class="eyebrow">SECURE ADMINISTRATION</p><h1 id="authTitle">Admin sign in</h1>
+      <p class="muted" id="authDescription">Sign in with your individual administrator account.</p>
+      <form id="loginForm" class="form-stack">
+        <label>Email address<input name="email" type="email" autocomplete="username" value="" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12"></label>
+        <label id="codeField" class="hidden">Authenticator code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <form id="setupForm" class="form-stack hidden">
+        <div class="setup-warning">First-time setup is available because no administrator account exists yet. Keep the setup key private.</div>
+        <label>Your full name<input name="name" autocomplete="name" required minlength="2"></label>
+        <label>Business email<input name="email" type="email" value="jadaragolden@gmail.com" required readonly></label>
+        <label>One-time setup key<input name="bootstrapSecret" type="password" autocomplete="off" required></label>
+        <label>Create password<input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
+        <small class="muted">Use at least 12 characters. This account will be the first Super Admin.</small>
+        <button class="primary" type="submit">Create Super Admin account</button>
+      </form>
+      <p class="auth-foot"><a href="/">← Return to Jadara website</a></p>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="/"><span class="brand-mark">J</span><span><b>JADARA</b><small>ADMINISTRATION</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav" class="side-nav">
+        <button class="nav-item active" data-page="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-page="inquiries">✉ <span>Inquiries</span></button>
+        <button class="nav-item" data-page="bookings">▣ <span>Bookings</span></button>
+        <button class="nav-item" data-page="customers">♙ <span>Customers</span></button>
+        <button class="nav-item" data-page="packages">◇ <span>Travel packages</span></button>
+        <button class="nav-item admin-only" data-page="admins">♧ <span>Administrators</span></button>
+        <button class="nav-item" data-page="security">⌑ <span>Security</span></button>
+      </nav>
+      <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">View public website ↗</a><button id="logoutBtn" class="logout">Sign out</button></div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><div><p class="eyebrow">JADARA GOLDEN TRAVEL & TOURISM</p><h1 id="pageTitle">Overview</h1></div><div class="profile"><span class="avatar" id="avatar">J</span><span><b id="adminName">Administrator</b><small id="adminRole">Super Admin</small></span></div></header>
+      <main class="content">
+        <section class="page active" id="page-overview">
+          <div class="welcome-row"><div><h2>Welcome back, <span id="welcomeName">Admin</span>.</h2><p class="muted">Here is the latest activity across your travel business.</p></div><span class="date-pill" id="today"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>Total inquiries</span><strong id="statInquiries">—</strong><small>All customer enquiries</small></article>
+            <article class="stat-card"><span>New inquiries</span><strong id="statNew">—</strong><small>Awaiting follow-up</small></article>
+            <article class="stat-card"><span>Booking requests</span><strong id="statBookings">—</strong><small>All booking records</small></article>
+            <article class="stat-card"><span>Customers</span><strong id="statCustomers">—</strong><small>Customer records</small></article>
+            <article class="stat-card"><span>Travel packages</span><strong id="statPackages">—</strong><small>Saved packages</small></article>
+          </div>
+          <article class="panel"><div class="panel-head"><div><h3>Recent administrator activity</h3><p class="muted">Latest actions recorded by the system.</p></div></div><div id="activityList" class="activity-list"><p class="muted">Loading activity…</p></div></article>
+        </section>
+        <section class="page" id="page-inquiries"><div class="section-head"><div><h2>Customer inquiries</h2><p class="muted">Review and update customer requests submitted through your website.</p></div><button class="secondary refresh" data-load="inquiries">Refresh</button></div><div id="inquiriesTable" class="panel table-wrap">Loading…</div></section>
+        <section class="page" id="page-bookings"><div class="section-head"><div><h2>Booking requests</h2><p class="muted">Track booking status and customer travel requests.</p></div><button class="secondary refresh" data-load="bookings">Refresh</button></div><form id="bookingForm" class="panel package-form"><h3>Add a booking request</h3><div class="form-grid"><label>Customer ID (optional)<input name="customer_id" type="number" min="1"></label><label>Service<input name="service" required placeholder="Air Tickets, Hotel Booking…"></label><label>Travel date<input name="travel_date" type="date"></label><label>Amount (SAR)<input name="amount" type="number" min="0" step="0.01"></label><label class="wide">Notes<textarea name="notes" rows="2"></textarea></label></div><button class="primary" type="submit">Create booking request</button></form><div id="bookingsTable" class="panel table-wrap">Loading…</div></section>
+        <section class="page" id="page-customers"><div class="section-head"><div><h2>Customers</h2><p class="muted">Customer contact records created from website inquiries.</p></div><button class="secondary refresh" data-load="customers">Refresh</button></div><div id="customersTable" class="panel table-wrap">Loading…</div></section>
+        <section class="page" id="page-packages"><div class="section-head"><div><h2>Travel packages</h2><p class="muted">Create and manage holiday and international travel packages.</p></div></div>
+          <form id="packageForm" class="panel package-form"><h3>Add a travel package</h3><div class="form-grid"><label>Package title<input name="title" required minlength="3"></label><label>Destination<input name="destination"></label><label>Duration<input name="duration" placeholder="e.g. 7 days / 6 nights"></label><label>Price (SAR)<input name="price" type="number" min="0" step="0.01"></label><label class="wide">Image URL<input name="image_url" type="url" placeholder="https://…"></label><label class="wide">Description<textarea name="description" rows="3"></textarea></label><label class="check-label"><input name="is_published" type="checkbox"> Publish package</label></div><button class="primary" type="submit">Save package</button></form>
+          <div id="packagesTable" class="panel table-wrap">Loading…</div>
+        </section>
+        <section class="page" id="page-admins"><div class="section-head"><div><h2>Administrator access</h2><p class="muted">Invite team members with their own sign-in and role.</p></div></div><form id="inviteForm" class="panel invite-form"><h3>Invite an administrator</h3><div class="form-grid"><label>Staff email<input name="email" type="email" required></label><label>Access role<select name="role"><option value="manager">Manager</option><option value="staff">Staff</option><option value="read_only">Read-only</option><option value="super_admin">Super Admin</option></select></label></div><button class="primary" type="submit">Create invitation link</button><p class="muted">The invitation link expires after 24 hours. Share it privately with the invited person.</p><div id="inviteResult" class="invite-result hidden"></div></form></section>
+        <section class="page" id="page-security"><div class="section-head"><div><h2>Account security</h2><p class="muted">Protect your administrator account.</p></div></div><article class="panel security-panel"><div><h3>Authenticator-app two-factor authentication</h3><p class="muted">Add an extra sign-in step using an authenticator app such as Google Authenticator, Microsoft Authenticator or 1Password.</p><p id="twoFactorStatus" class="status-line">Checking status…</p></div><button id="setup2faBtn" class="primary">Set up two-factor authentication</button><button id="disable2faBtn" class="secondary hidden">Disable two-factor authentication</button><div id="twoFactorSetup" class="twofactor-setup hidden"><p>1. Add this key manually in your authenticator app:</p><code id="totpSecret"></code><p>2. Enter the six-digit code shown by your app:</p><form id="enable2faForm"><input name="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="000000"><button class="primary" type="submit">Verify and enable 2FA</button></form><p class="muted">Keep the secret private. It will be encrypted before it is stored.</p></div></article></section>
+      </main>
+    </section>
+  </div>
+  <script src="admin.js" defer></script>
+</body></html>
